@@ -1,0 +1,10 @@
+{
+    "mcpServers": {
+        "web-search": {
+            "command": "uvx",
+            "args": [
+                "duckduckgo-mcp-server"
+            ]
+        }
+    }
+}

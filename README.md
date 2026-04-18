@@ -44,6 +44,7 @@ local-ai/
 |--------------|----------------------------|
 | Open WebUI   | http://localhost:3000      |
 | Ollama API   | http://localhost:11434     |
+| Qdrant API   | http://localhost:6333      |
 | PGAdmin      | http://localhost:5433      |
 | n8n          | http://localhost:5678      |
 | PostgreSQL   | http://localhost:5432      |

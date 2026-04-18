@@ -1,7 +1,7 @@
 # ============================================================
 #  LOCAL AI STACK — RTX 3060 Ti | Windows 11 Pro | Docker WSL2
 #  Services: Ollama, Open WebUI, PostgreSQL, pgvector,
-#            PGAdmin, n8n
+#            Qdrant, PGAdmin, n8n
 # ============================================================
 
 services:
@@ -71,6 +71,19 @@ services:
       - ai_network
 
   # ── 4. DB MANAGEMENT UI ───────────────────────────
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - ai_network
+
+  # ── 5. DB MANAGEMENT UI ───────────────────────────
   pgadmin:
     image: dpage/pgadmin4:latest
     container_name: pgadmin
@@ -88,7 +101,7 @@ services:
     networks:
       - ai_network
 
-  # ── 5. WORKFLOW AUTOMATION ────────────────────────
+  # ── 6. WORKFLOW AUTOMATION ────────────────────────
   n8n:
     image: n8nio/n8n:latest
     container_name: n8n
@@ -117,7 +130,7 @@ services:
     networks:
       - ai_network
 
-  # ── 6. MCP SERVER ────────────────────────
+  # ── 7. MCP SERVER ────────────────────────
   mcpo:
     image: ghcr.io/open-webui/mcpo:main
     container_name: mcpo
@@ -130,11 +143,14 @@ services:
     networks:
       - ai_network
 
+  
+
 # ── VOLUMES ──────────────────────────────────────────────────
 volumes:
   ollama_data:
   openwebui_data:
   postgres_data:
+  qdrant_data:
   pgadmin_data:
   n8n_data:
 

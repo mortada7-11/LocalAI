@@ -10,5 +10,5 @@ CREATE EXTENSION IF NOT EXISTS vector;
 CREATE DATABASE n8n_db;
 
 -- Grant the AI user access to n8n_db
-\\c n8n_db
-GRANT ALL PRIVILEGES ON DATABASE n8n_db TO picometer;
+\c n8n_db
+GRANT ALL PRIVILEGES ON DATABASE n8n_db TO ai_user;
